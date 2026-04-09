@@ -1,0 +1,32 @@
+# PHP runtime settings for Hostinger
+php_value max_execution_time 180
+php_value memory_limit 256M
+php_value post_max_size 10M
+php_value upload_max_filesize 10M
+
+# Block direct browser access to sensitive files
+<Files "config.php">
+  Order Allow,Deny
+  Deny from all
+</Files>
+
+<Files "api.php">
+  Order Allow,Deny
+  Allow from all
+</Files>
+
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "DENY"
+  Header set Referrer-Policy "no-referrer"
+  Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Prevent directory listing
+Options -Indexes
+
+# Force HTTPS — uncomment after Hostinger SSL is active
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
